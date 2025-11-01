@@ -1,0 +1,152 @@
+﻿using System;
+using System.Collections.Generic;
+
+// תמיכה בפקודת bundle עם אופציות ו_aliases ללא תלות ב-System.CommandLine
+
+void PrintHelp()
+{
+ Console.WriteLine("Usage: codebundler bundle [options]");
+ Console.WriteLine();
+ Console.WriteLine("Options:");
+ Console.WriteLine(" -l, --language <lang> רשימת שxxx לכלול (או 'all') (default: all)");
+ Console.WriteLine(" -o, --output <path> נתיב שם הקובץ להפקת ה-bundle");
+ Console.WriteLine(" -n, --note האם לרשום מקור הקבצים כהערה (flag)");
+ Console.WriteLine(" -s, --sort <name|type> סדר העתקת קבצים (default: name)");
+ Console.WriteLine(" -r, --remove-empty-lines האם להסיר שורות ריקות (flag)");
+ Console.WriteLine(" -a, --author <name> שם היוצר להוספה בראש הקובץ");
+ Console.WriteLine(" --help הצגת עזרה");
+}
+
+if (args.Length ==0)
+{
+ Console.WriteLine("Root command for File Bundler CLI");
+ Console.WriteLine("Available commands: bundle");
+ return;
+}
+
+var command = args[0].ToLowerInvariant();
+if (command != "bundle")
+{
+ Console.WriteLine($"Unknown command: {args[0]}");
+ Console.WriteLine("Available commands: bundle");
+ return;
+}
+
+// ברירות מחדל
+string language = "all";
+string? output = null;
+bool note = false;
+string sort = "name";
+bool removeEmptyLines = false;
+string? author = null;
+
+// מפה של א_aliass->option name
+var aliasMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+{
+ { "-l", "language" }, { "--language", "language" },
+ { "-o", "output" }, { "--output", "output" },
+ { "-n", "note" }, { "--note", "note" },
+ { "-s", "sort" }, { "--sort", "sort" },
+ { "-r", "removeEmptyLines" }, { "--remove-empty-lines", "removeEmptyLines" },
+ { "-a", "author" }, { "--author", "author" },
+ { "--help", "help" }
+};
+
+// פרס את הארגומנטים אחרי הפקודה
+for (int i =1; i < args.Length; i++)
+{
+ var a = args[i];
+ if (!a.StartsWith("-"))
+ {
+ Console.WriteLine($"Unexpected token: {a}");
+ continue;
+ }
+
+ if (!aliasMap.TryGetValue(a, out var opt))
+ {
+ Console.WriteLine($"Unknown option: {a}");
+ continue;
+ }
+
+ if (opt == "help")
+ {
+ PrintHelp();
+ return;
+ }
+
+ switch (opt)
+ {
+ case "language":
+ if (i +1 < args.Length && !args[i +1].StartsWith("-"))
+ {
+ language = args[++i];
+ }
+ else
+ {
+ Console.WriteLine("--language requires a value");
+ return;
+ }
+ break;
+
+ case "output":
+ if (i +1 < args.Length && !args[i +1].StartsWith("-"))
+ {
+ output = args[++i];
+ }
+ else
+ {
+ Console.WriteLine("--output requires a value");
+ return;
+ }
+ break;
+
+ case "note":
+ note = true; // flag
+ break;
+
+ case "sort":
+ if (i +1 < args.Length && !args[i +1].StartsWith("-"))
+ {
+ sort = args[++i];
+ }
+ else
+ {
+ Console.WriteLine("--sort requires a value (name|type)");
+ return;
+ }
+ break;
+
+ case "removeEmptyLines":
+ removeEmptyLines = true; // flag
+ break;
+
+ case "author":
+ if (i +1 < args.Length && !args[i +1].StartsWith("-"))
+ {
+ author = args[++i];
+ }
+ else
+ {
+ Console.WriteLine("--author requires a value");
+ return;
+ }
+ break;
+
+ default:
+ Console.WriteLine($"Unhandled option: {opt}");
+ break;
+ }
+}
+
+// הדפס את הגדרות לשם הבנה
+Console.WriteLine($"Language: {language}");
+Console.WriteLine($"Output: {output}");
+Console.WriteLine($"Note: {note}");
+Console.WriteLine($"Sort: {sort}");
+Console.WriteLine($"Remove empty lines: {removeEmptyLines}");
+Console.WriteLine($"Author: {author}");
+
+// Placeholder ללוגיקת הבנדל
+Console.WriteLine("Bundling...");
+
+// כאן אפשר להוסיף לוגיקה אמיתית: חיפוש קבצים לפי סיומות, מיון, קריאה וכתיבה ל-output וכו.

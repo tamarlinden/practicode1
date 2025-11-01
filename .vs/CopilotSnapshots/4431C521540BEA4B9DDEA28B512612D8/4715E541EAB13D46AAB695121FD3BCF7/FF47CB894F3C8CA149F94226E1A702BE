@@ -1,0 +1,93 @@
+﻿using System.CommandLine;
+
+var bundleCommand = new Command("bundle", "Bundle code to a single file");
+bundleCommand.SetHandler(() =>
+{
+    Console.WriteLine("Bundling...");
+});
+
+var rootCommand = new RootCommand("Root command for File Bundler CLI");
+rootCommand.Add(bundleCommand);
+
+// הפעלה אמיתית של ה-CLI (מחליף את rootCommand.Parse(args);)
+await rootCommand.InvokeAsync(args);
+
+
+//var bundleOption = new Option<FileInfo>("--output", "File path and name");
+//
+
+
+
+
+//// הגדרת אופציות
+//var languageOption = new Option<string>("--language");
+//languageOption.Description = "רשימת שפות תכנות לכלול (או all לכולם)";
+//languageOption.Aliases.Add("-l");
+//languageOption.Required = true;
+
+//var outputOption = new Option<string>("output");
+//outputOption.Description = "שם קובץ ה-bundle שיווצר (כולל נתיב במידת הצורך)";
+//outputOption.Aliases.Add("-o");
+//outputOption.Required = true;
+
+//var noteOption = new Option<bool>("--note");
+//noteOption.Description = "האם לכתוב מקור  הקוד כהערה";
+//noteOption.Aliases.Add("-n");
+
+//var sortOption = new Option<string>("--sort");
+//sortOption.Description = "סדר העתקת קבצי הקוד, לפי א\"ב של שם הקובץ או לפי סוג הקוד";
+//sortOption.Required = false;
+//sortOption.Aliases.Add("-s");
+
+//var removeEmptyLinesOption = new Option<bool>("--remove-empty-lines");
+//removeEmptyLinesOption.Description = "האם למחוק שורות ריקות";
+//removeEmptyLinesOption.Aliases.Add("-r");
+
+//var authorOption = new Option<string>("--author");
+//authorOption.Description = "שם יוצר הקובץ שיירשם בראש ה-bundle";
+//authorOption.Aliases.Add("-a");
+//authorOption.Required = false;
+
+//// יצירת RootCommand והוספת אופציות
+//var rootCommand = new RootCommand("כלי CLI לאריזת קבצי קוד");
+//rootCommand.Add(languageOption);
+//rootCommand.Add(outputOption);
+//rootCommand.Add(noteOption);
+//rootCommand.Add(sortOption);
+//rootCommand.Add(removeEmptyLinesOption);
+//rootCommand.Add(authorOption);
+
+//// פירוש השורה שהמשתמש הקליד
+//var parseResult = rootCommand.Parse(args);
+
+//// קבלת ערכים של אופציות באמצעות ValueForOption
+//string language = parseResult.ValueForOption(languageOption);
+//string output = parseResult.ValueForOption(outputOption);
+//bool note = parseResult.ValueForOption(noteOption);
+//string sort = parseResult.ValueForOption(sortOption);
+//bool removeEmptyLines = parseResult.ValueForOption(removeEmptyLinesOption);
+//string author = parseResult.ValueForOption(authorOption);
+
+//// כאן תוכלי לכתוב את הלוגיקה שלך
+//Console.WriteLine($"Language: {language}");
+//Console.WriteLine($"Output: {output}");
+//Console.WriteLine($"Note: {note}");
+//Console.WriteLine($"Sort: {sort}");
+//Console.WriteLine($"Remove empty lines: {removeEmptyLines}");
+//Console.WriteLine($"Author: {author}");
+
+//// פונקציה למציאת קבצים לפי שפה
+//string[] GetFilesByLanguage(string folderPath, string language)
+//{
+//    if (language.ToLower() == "all")
+//        return Directory.GetFiles(folderPath);
+
+//    string extension = language switch
+//    {
+//        "csharp" => "*.cs",
+//        "javascript" => "*.js",
+//        "python" => "*.py",
+//        _ => "*.*"
+//    };
+//    return Directory.GetFiles(folderPath, extension);
+//}

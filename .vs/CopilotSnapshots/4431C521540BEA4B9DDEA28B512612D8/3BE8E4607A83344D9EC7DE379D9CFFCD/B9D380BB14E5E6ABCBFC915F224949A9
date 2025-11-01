@@ -1,0 +1,12 @@
+﻿using System;
+
+// פקודה פשוטה ללא תלות בספריות חיצוניות
+if (args.Length >0 && args[0].Equals("bundle", StringComparison.OrdinalIgnoreCase))
+{
+ Console.WriteLine("Bundling...");
+ return;
+}
+
+// ברירת מחדל - תיאור כלי
+Console.WriteLine("Root command for File Bundler CLI");
+Console.WriteLine("Available commands: bundle");

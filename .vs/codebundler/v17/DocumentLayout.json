@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\\u05D4\u05DE\u05D5\u05DF \u05D3\u05D1\u05E8\u05D9\u05DD\\\u05EA\u05DB\u05E0\u05D5\u05EA\\\u05E9\u05E0\u05D4 \u05D1\\\u05E4\u05E8\u05E7\u05D8\u05D9\u05E7\u05D5\u05D3\\codebundler\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0342E835-4185-4397-B8BF-2C6B16F2801B}|codebundler\\codebundler.csproj|c:\\\u05D4\u05DE\u05D5\u05DF \u05D3\u05D1\u05E8\u05D9\u05DD\\\u05EA\u05DB\u05E0\u05D5\u05EA\\\u05E9\u05E0\u05D4 \u05D1\\\u05E4\u05E8\u05E7\u05D8\u05D9\u05E7\u05D5\u05D3\\codebundler\\codebundler\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0342E835-4185-4397-B8BF-2C6B16F2801B}|codebundler\\codebundler.csproj|solutionrelative:codebundler\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\\u05D4\u05DE\u05D5\u05DF \u05D3\u05D1\u05E8\u05D9\u05DD\\\u05EA\u05DB\u05E0\u05D5\u05EA\\\u05E9\u05E0\u05D4 \u05D1\\\u05E4\u05E8\u05E7\u05D8\u05D9\u05E7\u05D5\u05D3\\codebundler\\codebundler\\Program.cs",
+              "RelativeDocumentMoniker": "codebundler\\Program.cs",
+              "ToolTip": "C:\\\u05D4\u05DE\u05D5\u05DF \u05D3\u05D1\u05E8\u05D9\u05DD\\\u05EA\u05DB\u05E0\u05D5\u05EA\\\u05E9\u05E0\u05D4 \u05D1\\\u05E4\u05E8\u05E7\u05D8\u05D9\u05E7\u05D5\u05D3\\codebundler\\codebundler\\Program.cs",
+              "RelativeToolTip": "codebundler\\Program.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-21T16:09:11.699Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

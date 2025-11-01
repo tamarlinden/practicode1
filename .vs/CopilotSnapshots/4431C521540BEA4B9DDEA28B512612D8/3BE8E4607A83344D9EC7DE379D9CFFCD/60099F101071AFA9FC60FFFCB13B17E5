@@ -1,0 +1,45 @@
+﻿using System;
+using System.CommandLine;
+using System.CommandLine.Invocation;
+
+// הגדרת אופציות
+var languageOption = new Option<string>(new[] { "--language", "-l" }, () => "all", "רשימת שxxx תכנות כוללים (או all לכולם)");
+var outputOption = new Option<string>(new[] { "--output", "-o" }, "שם קובץ ה-bundle שיווצר (כולל נתיב במידת הצורך)");
+var noteOption = new Option<bool>(new[] { "--note", "-n" }, "האם לכתוב מקור הקוד כהערה");
+var sortOption = new Option<string>(new[] { "--sort", "-s" }, () => "name", "סדר העתקת קבצי הקוד, לפי name או type");
+var removeEmptyLinesOption = new Option<bool>(new[] { "--remove-empty-lines", "-r" }, "האם למחוק שורות ריקות");
+var authorOption = new Option<string>(new[] { "--author", "-a" }, "שם יוצר הקובץ שיירשם בראש ה-bundle");
+
+// יצירת פקודת bundle והוספת אופציות
+var bundleCommand = new Command("bundle", "Bundle code to a single file")
+{
+    languageOption,
+    outputOption,
+    noteOption,
+    sortOption,
+    removeEmptyLinesOption,
+    authorOption
+};
+
+// Handler שמקבל את הערכים של האופציות
+bundleCommand.SetHandler((string language, string output, bool note, string sort, bool removeEmptyLines, string author) =>
+{
+    Console.WriteLine($"Language: {language}");
+    Console.WriteLine($"Output: {output}");
+    Console.WriteLine($"Note: {note}");
+    Console.WriteLine($"Sort: {sort}");
+    Console.WriteLine($"Remove empty lines: {removeEmptyLines}");
+    Console.WriteLine($"Author: {author}");
+
+    // כאן תשים את הלוגיקה של הסריקה והבנדל של קבצים
+    Console.WriteLine("Bundling...");
+}, languageOption, outputOption, noteOption, sortOption, removeEmptyLinesOption, authorOption);
+
+// יצירת root והוספת הפקודה
+var rootCommand = new RootCommand("כלי CLI לאריזת קבצי קוד")
+{
+    bundleCommand
+};
+
+// הרצת ה-CLI
+await rootCommand.InvokeAsync(args);

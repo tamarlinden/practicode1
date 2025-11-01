@@ -1,0 +1,45 @@
+﻿using System;
+using System.CommandLine;
+
+var bundleCommand = new Command("bundle", "Bundle code to a single file");
+
+var languageOption = new Option<string>("--language") { Description = "רשימת שxxx תכנות לכלול (או all לכולם)" };
+languageOption.AddAlias("-l");
+
+var outputOption = new Option<string>("--output") { Description = "שם קובץ ה-bundle שיווצר (כולל נתיב במידת הצורך)" };
+outputOption.AddAlias("-o");
+
+var noteOption = new Option<bool>("--note") { Description = "האם לכתוב מקור הקוד כהערה" };
+noteOption.AddAlias("-n");
+
+var sortOption = new Option<string>("--sort") { Description = "סדר העתקת קבצי הקוד: name או type" };
+sortOption.AddAlias("-s");
+
+var removeEmptyLinesOption = new Option<bool>("--remove-empty-lines") { Description = "האם למחוק שורות ריקות" };
+removeEmptyLinesOption.AddAlias("-r");
+
+var authorOption = new Option<string>("--author") { Description = "שם יוצר הקובץ שיירשם בראש ה-bundle" };
+authorOption.AddAlias("-a");
+
+bundleCommand.AddOption(languageOption);
+bundleCommand.AddOption(outputOption);
+bundleCommand.AddOption(noteOption);
+bundleCommand.AddOption(sortOption);
+bundleCommand.AddOption(removeEmptyLinesOption);
+bundleCommand.AddOption(authorOption);
+
+bundleCommand.SetHandler((string language, string output, bool note, string sort, bool removeEmptyLines, string author) =>
+{
+    Console.WriteLine($"Language: {language}");
+    Console.WriteLine($"Output: {output}");
+    Console.WriteLine($"Note: {note}");
+    Console.WriteLine($"Sort: {sort}");
+    Console.WriteLine($"Remove empty lines: {removeEmptyLines}");
+    Console.WriteLine($"Author: {author}");
+    Console.WriteLine("Bundling...");
+}, languageOption, outputOption, noteOption, sortOption, removeEmptyLinesOption, authorOption);
+
+var rootCommand = new RootCommand("Root command for File Bundler CLI");
+rootCommand.AddCommand(bundleCommand);
+
+await rootCommand.InvokeAsync(args);
